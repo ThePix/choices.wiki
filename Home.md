@@ -56,7 +56,11 @@ Each link has:
 **or** (string, option) A set of conditions, any one or more must be true for this choice to be displayed. If this is absent it is effectively "true".
   
 
+### Conditionals
 
+You can use a Boolean as a condition on it own. A number on its own will be considered false if zero and true otherwise. A string will be considered zero if empty.
+
+You can use a percentage sign followed by a number to give some randomness. %25 will be true 1 time out of four.
 
 ### Comparisons
 
@@ -77,6 +81,8 @@ Multiple assignments should be separated by semi-colons.
 <<set a=-9>>
 <<set b="a string"; c=14>>
 ```
+
+Note that assignments are done _before_ showing values. If you display a variable at the start of the passage, and assign it a value at the end, it will show the newly assigned value.
 
 ### Conditional Assignments
 
