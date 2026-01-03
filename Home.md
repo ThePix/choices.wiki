@@ -12,17 +12,19 @@ money_format
 
 These are all strings. The first is the name of your game, the second the name of the passage to start at, the third specifes how money is to be displayed, and is not required if you do not use the money variable type.
 
+## Variables
 
-  
-An array of variables
-Each variable has:
-  name
-  type (int, flag or string only)
-  description (optional)
-  value
+Any variables used in the game must be set up so the program knows how to handle them. You need an array of variables, each defined by a dictionary. Variables are limited to integers, strings and Booleans (flags).
 
+**name** (string)
 
+**value** (string, integer or Boolean)
 
+**description** (optional)
+
+**list** (array of strings; optional, for integer or Boolean only) If present, the relevant member of the list will be displayed, rather than the number of Boolean. If the value is two, then the third member of the list will be displayed - we start from zero. If the value is outside the range the number will be shown instead. For Booleans, the first string will be used for false and the second for true.
+
+**money** (Boolean; optional, for integer only) If present and set to true, the number will be displayed as money, using _money_format_
 
 
 ## Passages
@@ -82,7 +84,11 @@ Multiple assignments should be separated by semi-colons.
 <<set b="a string"; c=14>>
 ```
 
-Note that assignments are done _before_ showing values. If you display a variable at the start of the passage, and assign it a value at the end, it will show the newly assigned value.
+You can assign a random number. The random function will give a number from zero to one less than the given number; die will give a number from 1 to the given number.
+
+```
+<<set a=random(4); b=die(6)>>
+```
 
 ### Conditional Assignments
 
@@ -101,6 +107,14 @@ You can add an else too (but no if else or nesting or whatever).
 ```
 <<set any (a=4) b=-3; c+=3 else b=14>>
 ```
+
+# Display value
+
+Use a dollar sign followed by the name of a variable to show its value.
+
+Note that assignments are done _before_ showing values. If you display a variable at the start of the passage, and assign it a value at the end, it will show the newly assigned value.
+
+If
 
 # Notes
 
