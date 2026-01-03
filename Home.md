@@ -16,6 +16,14 @@ These are all strings. The first is the name of your game, the second the name o
 
 Any variables used in the game must be set up so the program knows how to handle them. You need an array of variables, each defined by a dictionary. Variables are limited to integers, strings and Booleans (flags).
 
+```
+const variables = [
+  {name:'ammo', value:7},
+  {name:'cash', value:423, money:true},
+  {name:'hat colour', value:2, list:['red', 'blue', 'yellow'},
+]
+```
+
 **name** (string)
 
 **value** (string, integer or Boolean)
@@ -108,13 +116,15 @@ You can add an else too (but no if else or nesting or whatever).
 <<set any (a=4) b=-3; c+=3 else b=14>>
 ```
 
-# Display value
+## Display value
 
 Use a dollar sign followed by the name of a variable to show its value.
 
 Note that assignments are done _before_ showing values. If you display a variable at the start of the passage, and assign it a value at the end, it will show the newly assigned value.
 
-If
+## Log
+
+The log directive will print a message in the browser console. You can use $ to insert variable values (this is the value at that moment in the page, rather than after processing). This can be used for debugging.
 
 # Notes
 
