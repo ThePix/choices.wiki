@@ -75,7 +75,7 @@ Multiple assignments should be separated by semi-colons.
 
 ```
 <<set a=-9>>
-<<set b="a string";c=14>>
+<<set b="a string"; c=14>>
 ```
 
 ### Conditional Assignments
@@ -83,14 +83,18 @@ Multiple assignments should be separated by semi-colons.
 You can make an assignment conditional with an _all_ or _any_ command. An if command goes inside a "set" directive.
 
 ```
-<<set any (a=4) b=-3;c+=3>>
+<<set any (a=4) b=-3; c+=3>>
 ```
 
 The _all_ or _any_ must be at the start of the "set" directive, and it will apply to all the subsequent assignments in that directive. In the example, if a is four, then both b and c will get changed, otherwise neither of them do. If you want c to be changed regardless, put it in its own "set" directive.
 
 The condition can have multiple requires; use _all_ to require that all must be true or _any_ if at least one must be true (if you only have one condition, you can use either; it makes no difference).
 
-There is no associated else as yet.
+You can add an else too (but no if else or nesting or whatever).
+
+```
+<<set any (a=4) b=-3; c+=3 else b=14>>
+```
 
 # Notes
 
