@@ -12,6 +12,19 @@ money_format
 
 These are all strings. The first is the name of your game, the second the name of the passage to start at, the third specifes how money is to be displayed, and is not required if you do not use the money variable type.
 
+
+  
+An array of variables
+Each variable has:
+  name
+  type (int, flag or string only)
+  description (optional)
+  value
+
+
+
+
+
 ## Passages
 
 Passages are defined in an array of dictionaries, one dictionary per passage. Each passage can have a number of attributes.
@@ -31,39 +44,47 @@ Passages are defined in an array of dictionaries, one dictionary per passage. Ea
 ## Links
   
 Each link has:
-  name or the passage to link to
-  text (optional)
-  script to run if clicked (optional)
-  and script to run to check if visible (optional)
-  or script to run to check if visible (optional)
+
+**name** (string) The name of the passage to link to.
+
+**text** (string, optional) The text to display, if absent the name will be used instead
+
+**script** (string, option) Script to run if clicked
+
+**and** (string, option) A set of conditions, all of which must be true for this choice to be displayed. If this is absent it is effectively "true".
+
+**or** (string, option) A set of conditions, any one or more must be true for this choice to be displayed. If this is absent it is effectively "true".
   
-  
-An array of variables
-Each variable has:
-  name
-  type (int, flag or string only)
-  description (optional)
-  value
 
 
 
+### Comparisons
 
-Comparisons
-Case-sensitive
-Literal values must be on the right
-Cannot include spaces in literal text
-Use < and > to test for substrings; (str < substring) and (str < str) are both true
-Note that a < a is true for a string, and false for a number
+You can do comparisons inside "if" directives and in the conditions of links. Multiple conditions should be separated by spaces.
+
+They are case-sensitive. Literal values must be on the right, and you cannot include spaces in literal text.
+
+You can use < and > to test for substrings; (str < substring) and (str < str) are both true. Note that a < a is true for a string, and false for a number
 
 
-Statements
-Separated by semi-colons
-a=-9
-b="a string"
-if (a=4) b=-3
-if (f) c+=3
-Do not put set commands inside if commands
+### Assignments
+
+Assignments set or change the value of variables, and can be done inside "if" or "set" directives or the script of a link.
+
+Multiple assignments should be separated by semi-colons. 
+
+```
+<<set a=-9>>
+<<set b="a string";c=14>>
+```
+
+TODO You can make an assignment conditional with an if command - which is different to an "if" directive! An if command goes inside a "set" directive; the directive must, 
+
+```
+<<set if (a=4) b=-3;c+=3>>
+```
+
+
+# Notes
 
 Currently if statements cannot be nested
-
-Portal
