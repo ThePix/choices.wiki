@@ -2,15 +2,7 @@
 
 The Choices JavaScript library expects the data to be set up in a specific way.
 
-## Globals
 
-```
-title
-starting_passage
-money_format
-```
-
-These are all strings. The first is the name of your game, the second the name of the passage to start at, the third specifes how money is to be displayed, and is not required if you do not use the money variable type.
 
 ## Variables
 
@@ -18,11 +10,19 @@ Any variables used in the game must be set up so the program knows how to handle
 
 ```
 const variables = [
+  {name:'_story_title', value:'Choices Test'},
+  {name:'_starting_passage', value:'start'},
+  {name:'_current_passage', value:''},
+  {name:'_money_format', value:'!$1.2!($1.2)!'},
   {name:'ammo', value:7},
   {name:'cash', value:423, money:true},
   {name:'hat colour', value:2, list:['red', 'blue', 'yellow'},
 ]
 ```
+
+The first four here are used by the game; the first three must be present (but _current_passage will get set so can be left blank). The fourth must be present if you have any variable set to be money.
+
+Each variable has these attributes:
 
 **name** (string)
 
@@ -30,9 +30,9 @@ const variables = [
 
 **description** (optional)
 
-**list** (array of strings; optional, for integer or Boolean only) If present, the relevant member of the list will be displayed, rather than the number of Boolean. If the value is two, then the third member of the list will be displayed - we start from zero. If the value is outside the range the number will be shown instead. For Booleans, the first string will be used for false and the second for true.
+**list** (array of strings; optional, for integer or Boolean only) If present, the relevant member of the list will be displayed, rather than the number or Boolean. For example, if the value is two, then the third member of the list will be displayed - we start from zero. If the value is outside the range the number will be shown instead. For Booleans, the first string will be used for false and the second for true.
 
-**money** (Boolean; optional, for integer only) If present and set to true, the number will be displayed as money, using _money_format_
+**money** (Boolean; optional, for integer only) If present and set to true, the number will be displayed as money, using __money_format_
 
 
 ## Passages
