@@ -34,6 +34,7 @@ Each variable has these attributes:
 
 **money** (Boolean; optional, for integer only) If present and set to true, the number will be displayed as money, using __money_format_
 
+String Variables cannot contain new line characters or quote marks. Variable names that start with an underscore are system variables - that is to say, do not change them yourself and avoid naming your own like that.
 
 ## Passages
 
